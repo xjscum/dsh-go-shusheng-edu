@@ -1,0 +1,74 @@
+{
+  "name": "dsh-go-shusheng-edu",
+  "version": "1.0.0",
+  "description": "书生·端砚多账号额度管理：查余额、自动建 API Key、额度不足自动切号、回收站自动回血。Intern InkStone multi-account balance pool for DSH Go.",
+  "license": "MIT",
+  "author": {
+    "name": "xjscum",
+    "email": "9285750@qq.com",
+    "url": "https://github.com/xjscum"
+  },
+  "keywords": [
+    "dsh-go",
+    "dsh-go-plugin",
+    "shusheng",
+    "intern-inkstone",
+    "quota",
+    "balance",
+    "account-pool"
+  ],
+  "homepage": "https://github.com/xjscum/dsh-go-shusheng-edu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xjscum/dsh-go-shusheng-edu.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xjscum/dsh-go-shusheng-edu/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "minApp": "1.0.3",
+    "title": {
+      "zh": "书生额度·账号池",
+      "en": "Shusheng Edu Pool"
+    },
+    "icon": "wallet",
+    "contributes": {
+      "panels": [
+        {
+          "id": "quota",
+          "title": "书生额度",
+          "icon": "wallet",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "quota-strip",
+          "icon": "wallet",
+          "text": "书生额度",
+          "panel": "quota"
+        }
+      ]
+    }
+  }
+}

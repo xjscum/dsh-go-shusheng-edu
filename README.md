@@ -21,6 +21,12 @@ self-healing recycle bin that brings accounts back when their 7-day window refil
 - 新号只需粘一次 Cookie，API Key 自动创建好
 - 删掉的号不丢，等额度回血后自动回来
 
+## 界面
+
+| 账号池面板 | 输入框胶囊 |
+|---|---|
+| ![账号池面板](https://raw.githubusercontent.com/xjscum/dsh-go-shusheng-edu/main/docs/img/panel.jpg) | ![输入框胶囊](https://raw.githubusercontent.com/xjscum/dsh-go-shusheng-edu/main/docs/img/strip.jpg) |
+
 ## 功能
 
 | 功能 | 说明 |

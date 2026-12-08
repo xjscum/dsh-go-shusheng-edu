@@ -135,6 +135,16 @@ xjscum
 
 ## 更新记录
 
+### 1.1.2（2026-12-08）
+
+- **修复**：恢复账号时没清 `credExpired` 标记，导致恢复后的号再进回收站会被 `checkTrashDue` 永久跳过（codeRabbit review 指出）
+- `restoreTrashByIndex` 现在会一并清掉 `credExpired` / `recoverNextAt` / `creditsTotal`
+- `collectOne` 查询成功时也会清一次 `credExpired`，覆盖"直接重新粘 cookie"的场景
+
+### 1.1.1（2026-12-08）
+
+- 文档修正：删掉 README 里已移除的「剩余时间提示」说明
+
 ### 1.1.0（2026-12-08）
 
 书生把额度规则从「7 天窗口恢复」改成「每月免费基础包」（每月按开通日补满 1 万点），这版跟着调整：

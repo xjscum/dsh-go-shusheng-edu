@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-shusheng-edu",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "书生·端砚多账号额度管理：查余额、自动建 API Key、额度不足自动切号、回收站自动回血。Intern InkStone multi-account balance pool for DSH Go.",
   "license": "MIT",
   "author": {

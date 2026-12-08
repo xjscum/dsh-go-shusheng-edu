@@ -1,17 +1,17 @@
 # 书生额度 · 账号池（Shusheng Edu Pool）
 
 > 书生·端砚（Intern InkStone / discovery.intern-ai.org.cn）多账号额度管理插件，给 DSH Go 用。
-> 查余额、自动建 API Key、额度不足自动切换账号，删掉的号在 7 天额度恢复后自动回到账号池。
+> 查余额、自动建 API Key、额度不足自动切换账号，删掉的号在月包补满后自动回到账号池。
 
 An account-pool plugin for DSH Go that manages multiple Intern InkStone (Shusheng Edu) accounts:
 balance checking, automatic API key creation, automatic key switching when quota runs low, and a
-self-healing recycle bin that brings accounts back when their 7-day window refills.
+self-healing recycle bin that brings accounts back when the monthly package refills.
 
 ---
 
 ## 它解决什么问题
 
-书生·端砚每个手机号注册送 1 万墨点，分「5 小时窗口」和「7 天窗口」两个周期恢复。
+书生·端砚每个手机号注册送 1 万墨点，按「每月免费基础包」发放：每月按各自的开通日补满 1 万点（以接口返回的 `current_cycle.end_at` 为准）。
 号多了以后手动记账很麻烦：哪个号还有额度、什么时候用完、用完怎么切到下一个号。
 
 这个插件把这件事自动化：
@@ -32,7 +32,7 @@ self-healing recycle bin that brings accounts back when their 7-day window refil
 | 功能 | 说明 |
 |---|---|
 | 账号池 | 支持任意多个账号，面板分页显示（一页 5 行） |
-| 余额查询 | 显示可用墨点、5 小时窗口与 7 天窗口的剩余额度 |
+| 余额查询 | 显示可用墨点，以及月包补满时间 |
 | 自动建 Key | 保存账号时自动在平台创建一个 API Key，无需手动操作 |
 | 自动切 Key | 当前账号额度 < 10% 时，自动切换到余额最多的可用账号 |
 | 剩余时间提示 | 额度不足的号显示「17H后恢复额度」「45分钟后恢复额度」 |
@@ -87,7 +87,7 @@ dsh plugin --profile web add dsh-go-shusheng-edu
 点「清除账号」时账号不会真的被删，而是移入 `~/.dsh/accounts_removed.json`：
 
 - 删除后 15 分钟检查一次（满额的号立刻回来）
-- 没恢复的排到「7 天额度恢复时刻 + 15 分钟」
+- 没恢复的按接口给的 `current_cycle.end_at`（月包补满时刻）重新排期
 - 到点满额（≥ 9900 墨点）自动加回账号池
 - 分页那行会显示「回收站 N 个待恢复」
 
@@ -135,3 +135,22 @@ MIT
 ## 作者
 
 xjscum
+
+## 更新记录
+
+### 1.1.0（2026-12-08）
+
+书生把额度规则从「7 天窗口恢复」改成「每月免费基础包」（每月按开通日补满 1 万点），这版跟着调整：
+
+- **回收站改用月包接口**：读 `/api/tokenplan/v1/credits/packages`，用 `remaining_credits` 判余额、`current_cycle.end_at` 判补满时刻
+- **回收站并进额度面板**：侧边栏只留「书生额度」一个入口，回收站列表和恢复/删除表单挪到面板底部
+- **回收站每行显示**：「12-21 00:00 补满」；凭证过期（401）显示「凭证过期，需重新登录」
+- **彻底移除 5h / 7d 窗口**：`usable` / `lowEnough` / `stateText` / 采集缓存全部不再读 `usage_windows`
+- **状态词简化**：`在用` / `快用完` / `可用` / `无额度` / `令牌将过期` / `查询波动` / `凭证过期`，不再带恢复倒计时
+- **凭证过期的号不再反复查**：原来每分钟被 `checkTrashDue` 查一次导致日志刷屏
+- **胶囊刷新间隔可配**：设置页新增「胶囊刷新毫秒」（默认 60000）
+
+### 1.0.2（2026-12-03）
+
+- 插件设置页（切换阈值、检查频率、令牌提醒天数）
+- 回收站面板（恢复 / 彻底删除）
